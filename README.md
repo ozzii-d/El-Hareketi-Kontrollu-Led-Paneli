@@ -14,7 +14,7 @@ kaybettiği için değiştirilmiştir.
     ssid: Bilgisayarın mobil etkin nokta ayarlarındaki ağ adı
     password: Bilgisayarın mobil etkin nokta ayarlarındaki ağ parolası    
 
-3) Model ve Mediapipe dosyalarının açılaması sorunu ortaya çıkmıştır.
+3) Model ve Mediapipe dosyalarının açılamaması sorunu ortaya çıkmıştır.
     Bilgisayar ağına geçildikten sonra gerçekleşmiştir. 
     
     Sorunu çözmek için:
