@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>El takibi · LED paneli</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <small>BLM3007 &nbsp; / &nbsp; ESP32</small>
+        <h1>El hareketiyle LED kontrolü</h1>
+      </div>
+      <strong id="net" role="status">Ön izleme</strong>
+    </header>
+
+    <div class="row">
+      <label>ESP32 IP · isteğe bağlı
+        <input id="ip" inputmode="decimal" placeholder="Örn. 192.168.137.123">
+      </label>
+      <label>Kamera
+        <select id="camera">
+          <option value="">Varsayılan kamera</option>
+        </select>
+      </label>
+      <label>İşlem birimi
+        <select id="mode">
+          <option value="GPU">GPU · WebGL 2</option>
+          <option value="CPU">CPU · Yedek</option>
+        </select>
+      </label>
+      <button id="start">Kamerayı aç</button>
+    </div>
+
+    <div id="stage">
+      <video muted playsinline></video>
+      <canvas></canvas>
+      <div id="hint">Önce IP alanını boş bırakarak kamerayı dene. LED kontrolü için seri monitördeki ESP32 adresini gir.</div>
+    </div>
+
+    <div id="leds">
+      <div>Başparmak</div>
+      <div>İşaret</div>
+      <div>Orta</div>
+      <div>Yüzük</div>
+      <div>Serçe</div>
+    </div>
+
+    <div class="foot">
+      <span id="state">Kamera kapalı</span>
+      <span id="fps">0 FPS</span>
+    </div>
+    <div id="gpu"></div>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
