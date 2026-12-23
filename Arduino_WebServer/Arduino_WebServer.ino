@@ -44,7 +44,7 @@ void setup() {
     Serial.print("IP Address: ");
     Serial.println(WiFi.localIP());
 
-    registerLedRoute("/led/thumb/on", thumbLedPin, HIGH, "Price - 300");
+    registerLedRoute("/led/thumb/on", thumbLedPin, HIGH, "Thumb LED is ON");
     registerLedRoute("/led/thumb/off", thumbLedPin, LOW, "Thumb LED is OFF");
 
     registerLedRoute("/led/index/on", indexLedPin, HIGH, "Index finger LED is ON");
