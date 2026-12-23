@@ -16,7 +16,9 @@ kaybettiği için değiştirilmiştir.
 
 3) Model ve Mediapipe dosyalarının açılaması sorunu ortaya çıkmıştır.
     Bilgisayar ağına geçildikten sonra gerçekleşmiştir. 
+    
     Sorunu çözmek için:
+        
         1 - Klasörlerden projenin bulunduğu dosya dizinine gelin (ComputerVision.py bulunmalı)
         
         2 - Adres çubuğuna cmd yazarak cmd'yi bu dosya dizininde açın
