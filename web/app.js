@@ -1,3 +1,5 @@
+import {createGame} from '/game.js';
+
 const $=s=>document.querySelector(s), video=$('video'), layer=$('canvas'), pen=layer.getContext('2d');
 const btn=$('#start'), ip=$('#ip'), mode=$('#mode'), camera=$('#camera'), gpu=$('#gpu');
 const net=$('#net'), hint=$('#hint'), lamps=[...document.querySelectorAll('#leds div')];
@@ -20,9 +22,16 @@ function fingers(p){
     dist(0,t)>1.10*dist(0,t-2) && dist(t-3,t)>1.45*dist(t-3,t-2));
   return [thumb,...rest].map(Number).join('');
 }
+const playBtn=$('#play');
+const game=createGame(text=>$('#game').textContent=text,
+  on=>playBtn.textContent=on?'Oyunu bitir':'Oyunu başlat');
+
+function paint(bits){
+  lamps.forEach((lamp,i)=>lamp.classList.toggle('on',bits[i]==='1'));
+}
 function display(bits){
   current=bits;
-  lamps.forEach((lamp,i)=>lamp.classList.toggle('on',bits[i]==='1'));
+  paint(bits);
 }
 function stable(points,now){
   if(!points){
@@ -49,10 +58,10 @@ function skeleton(points){
     pen.fillStyle=i>0&&i%4===0&&current[i/4-1]==='1'?'#54ffc5':'#ffa956';pen.fill();
   });
 }
-async function post(now){
-  if(!address || pending || (current===sent && now-lastPost<325)) return;
+async function post(now,bits){
+  if(!address || pending || (bits===sent && now-lastPost<325)) return;
   const id=session;
-  pending=true; lastPost=now; sent=current;
+  pending=true; lastPost=now; sent=bits;
   try{
     const response=await fetch('/state',{method:'POST',body:JSON.stringify({ip:address,bits:sent}),
       signal:AbortSignal.timeout(1250)});
@@ -66,6 +75,7 @@ async function post(now){
   }finally{if(id===session)pending=false}
 }
 function stop(message='Kamera kapalı. Yeniden başlatabilirsin.'){
+  game.stop();playBtn.disabled=true;
   active=false; session++; cancelAnimationFrame(frameId);
   if(address) navigator.sendBeacon('/state',JSON.stringify({ip:'',bits:OFF}));
   address='';pending=false;
@@ -92,7 +102,9 @@ function loop(){
       if(now-tick>=1000){
         $('#fps').textContent=Math.round(frames*1000/(now-tick))+' FPS';tick=now;frames=0;
       }
-      post(now);
+      const out=game.update(current,now);
+      paint(out);
+      post(now,out);
     }catch(err){stop('El takibi kesildi. '+err.message+' · CPU seçeneğini de deneyebilirsin.');return}
   }
   frameId=requestAnimationFrame(loop);
@@ -150,7 +162,8 @@ async function start(){
     const detector=await HandLandmarker.createFromOptions(files,options);
     if(id!==session){detector.close();return}
     task=detector;gpu.textContent=label;gpu.className=is5070?'':'warn';
-    hint.hidden=true;btn.disabled=false;btn.textContent='Durdur';
+    hint.hidden=true;btn.disabled=false;btn.textContent='Durdur';playBtn.disabled=false;
+    $('#game').textContent='Hazır, oyunu başlatabilirsin.';
     address=host;net.textContent=host?'Bağlanıyor':'Ön izleme';
     active=true;lastTime=-1;sent='';lastPost=0;
     candidate=OFF;since=seen=frames=0;tick=performance.now();loop();
@@ -162,6 +175,7 @@ async function start(){
   }
 }
 btn.onclick=()=>active?stop():start();
+playBtn.onclick=()=>game.running?game.stop():game.start();
 window.addEventListener('keydown',e=>{if(e.key==='Escape')stop()});
 window.addEventListener('pagehide',()=>stop());
 fillCameras().catch(()=>{});
