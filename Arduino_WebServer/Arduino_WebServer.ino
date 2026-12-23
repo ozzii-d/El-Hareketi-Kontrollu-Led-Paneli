@@ -1,8 +1,8 @@
 #include <WiFi.h>
 #include <WebServer.h>
 
-const char* ssid = ""; // Wifi_name
-const char* password = ""; // Wifi_password
+const char* ssid = "MÜHENDISHNM 0961"; // Wifi_name
+const char* password = "4p-93P08"; // Wifi_password
 
 WebServer server(80);
 
