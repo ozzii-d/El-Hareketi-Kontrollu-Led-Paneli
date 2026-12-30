@@ -85,6 +85,59 @@
     </section>
   </main>
 
+  <button id="tut-fab" type="button" aria-expanded="false" aria-controls="tut-modal" aria-label="Oyun rehberini aç">?</button>
+
+  <div id="tut-modal" hidden>
+    <div id="tut-card" role="dialog" aria-modal="true" aria-labelledby="tut-title">
+      <div class="tut-head">
+        <h2 id="tut-title">Örüntü Oyunu Rehberi</h2>
+        <button id="tut-close" type="button" aria-label="Rehberi kapat">&times;</button>
+      </div>
+      <div class="tut-body">
+        <section>
+          <h3>Nasıl Oynanır?</h3>
+          <ol>
+            <li><strong>Kamerayı aç &amp; isim gir:</strong> Önce kamerayı başlat, ardından <em>Oyuncu</em> alanına adını yaz.</li>
+            <li><strong>İzle:</strong> &ldquo;HAZIR OL&rdquo; sonrasında LED&apos;ler sırayla yanıp söner; sırayı aklında tut.</li>
+            <li><strong>Yumruk yap:</strong> Sıran geldiğinde her adımdan önce elini kısa süre (~0.2 sn) yumruk yapıp sistemi hazırla.</li>
+            <li><strong>İşareti tut:</strong> Sıradaki parmağı veya parmak ikilisini gösterip ~0.5 sn sabit tut.</li>
+            <li><strong>Süre &amp; hata:</strong> Süre dolduğunda ya da yanlış işaret yapıldığında oyun biter.</li>
+          </ol>
+        </section>
+        <section>
+          <h3>Aşamalar ve Puanlama</h3>
+          <ul>
+            <li><strong>1. Aşama:</strong> 4 adım &middot; Tek parmak (yavaş)</li>
+            <li><strong>2. Aşama:</strong> 5 adım &middot; Tek parmak (hızlı)</li>
+            <li><strong>3. Aşama:</strong> 4 adım &middot; İkili parmak kombinasyonları</li>
+            <li><strong>4. Aşama:</strong> 5 adım &middot; İkili parmak (en hızlı)</li>
+            <li><strong>Skor Tablosu:</strong> Her doğru adımda aşamanın puan değerini kazanırsın; oyun sonunda puanın tabloya eklenir.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const modal = document.getElementById('tut-modal');
+      const fab = document.getElementById('tut-fab');
+      const closeBtn = document.getElementById('tut-close');
+      const setOpen = open => {
+        modal.hidden = !open;
+        fab.setAttribute('aria-expanded', String(open));
+      };
+      fab.addEventListener('click', () => setOpen(modal.hidden));
+      closeBtn.addEventListener('click', () => setOpen(false));
+      modal.addEventListener('click', e => {
+        if (e.target === modal) setOpen(false);
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && !modal.hidden) setOpen(false);
+      });
+    })();
+  </script>
+
   <script type="module" src="/app.js"></script>
 </body>
 </html>

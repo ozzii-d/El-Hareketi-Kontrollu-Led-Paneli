@@ -40,3 +40,16 @@ th,td{text-align:left;padding:6px 4px;border-bottom:1px solid #263e51;overflow-w
 .bar button{justify-self:start}
 #hud{grid-column:2;display:flex;flex-direction:column;align-items:center;text-align:center}
 #game{grid-column:3;justify-self:end}
+#tut-fab{position:fixed;right:22px;bottom:22px;z-index:50;width:56px;height:56px;border-radius:50%;padding:0;margin:0;display:grid;place-items:center;font-size:24px;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:transform .18s ease,box-shadow .18s ease}
+#tut-fab:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.55)}
+#tut-modal{position:fixed;inset:0;z-index:60;background:rgba(4,10,16,.72);backdrop-filter:blur(3px);display:grid;place-items:center;padding:20px}
+#tut-modal[hidden]{display:none}
+#tut-card{width:min(640px,100%);max-height:min(82vh,680px);background:#132433;border:1px solid #385167;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.65);display:flex;flex-direction:column;overflow:hidden;animation:tutIn .18s ease-out}
+.tut-head{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;background:#0e1c28;border-bottom:1px solid #263e51}
+.tut-head h2{margin:0;font-size:19px;color:#63dfc4}
+#tut-close{width:34px;height:34px;border-radius:8px;padding:0;margin:0;background:#1a3044;color:#d6e4f0;font-size:22px;line-height:1;display:grid;place-items:center}
+.tut-body{padding:20px 24px;overflow-y:auto;font-size:15px;line-height:1.6;color:#d6e4f0;display:grid;gap:18px}
+.tut-body h3{margin:0 0 10px;font-size:14px;color:#63dfc4;text-transform:uppercase;letter-spacing:.4px}
+.tut-body ol,.tut-body ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.tut-body strong{color:#f4f8ff}
+@keyframes tutIn{from{opacity:0;transform:scale(.95)}}
