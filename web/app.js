@@ -1,4 +1,5 @@
 import {createGame} from '/game.js';
+import {requireName} from '/scoreboard.js';
 
 const $=s=>document.querySelector(s), video=$('video'), layer=$('canvas'), pen=layer.getContext('2d');
 const btn=$('#start'), ip=$('#ip'), mode=$('#mode'), camera=$('#camera'), gpu=$('#gpu');
@@ -175,7 +176,10 @@ async function start(){
   }
 }
 btn.onclick=()=>active?stop():start();
-playBtn.onclick=()=>game.running?game.stop():game.start();
+playBtn.onclick=()=>{
+  if(game.running)game.stop();
+  else if(requireName())game.start();
+};
 window.addEventListener('keydown',e=>{if(e.key==='Escape')stop()});
 window.addEventListener('pagehide',()=>stop());
 fillCameras().catch(()=>{});

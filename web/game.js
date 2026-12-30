@@ -21,7 +21,8 @@ export function createGame(onText, onRunning) {
     total = steps; phase = 'ready'; t0 = now;
   }
   function end(message) {
-    phase = 'idle'; onRunning(false); onText(message);
+  phase = 'idle'; onRunning(false); onText(message);
+  document.dispatchEvent(new Event('game:end'));
   }
 
   // Her karede çağrılır; o anda LED'lerde görünmesi gereken değeri döndürür.
@@ -54,6 +55,7 @@ export function createGame(onText, onRunning) {
         return hand;
       }
       queue.shift(); // FIFO: doğru adım listeden silinir
+      document.dispatchEvent(new CustomEvent('game:correct', { detail: level }));
       armed = false;
       if (!queue.length) {
         level++;
@@ -70,7 +72,7 @@ export function createGame(onText, onRunning) {
   return {
     update,
     get running() { return phase !== 'idle'; },
-    start() { level = 0; newLevel(performance.now()); onRunning(true); },
+    start() { level = 0; newLevel(performance.now()); onRunning(true); document.dispatchEvent(new Event('game:start')); },
     stop() { if (phase !== 'idle') end('Oyun durduruldu.'); },
   };
 }

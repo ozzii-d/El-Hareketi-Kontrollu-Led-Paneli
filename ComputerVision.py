@@ -201,7 +201,7 @@ def make_server(port=0):
 
 def main():
     try:
-        server = make_server()
+        server = make_server(8765)
     except (OSError, ValueError, http.client.HTTPException) as exc:
         print("Model veya MediaPipe dosyalari acilamadi:", exc)
         print("Interneti kontrol edin veya ZIP paketini tamamen cikartin.")
@@ -225,6 +225,7 @@ PAGES = {
     "/style.css": ("style.css", "text/css; charset=utf-8"),
     "/app.js": ("app.js", "text/javascript; charset=utf-8"),
     "/game.js": ("game.js", "text/javascript; charset=utf-8"),
+    "/scoreboard.js": ("scoreboard.js", "text/javascript; charset=utf-8"),
 }
 
 

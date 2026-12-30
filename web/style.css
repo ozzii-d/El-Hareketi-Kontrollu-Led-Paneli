@@ -22,3 +22,9 @@ margin:0 auto 6px;background:#43596e}
 #leds .on{color:#abffe6;border-color:#42bf9b}
 #leds .on:before{background:#58ffcb;box-shadow:0 0 14px #3ef5c3}
 #gpu{margin:12px 0}#net{color:#63dfc4}#net.warn,#gpu.warn{color:#ffc87d}
+#scores{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:12px;margin:28px 0;align-items:start}
+#scores>div{background:#132433;border:1px solid #263e51;border-radius:10px;padding:14px;min-width:0}
+#scores h2{font-size:18px;margin:0 0 10px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:6px 4px;border-bottom:1px solid #263e51;overflow-wrap:anywhere}
+@media(max-width:700px){#scores{grid-template-columns:1fr}}
