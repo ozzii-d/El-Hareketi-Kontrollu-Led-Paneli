@@ -226,6 +226,7 @@ PAGES = {
     "/app.js": ("app.js", "text/javascript; charset=utf-8"),
     "/game.js": ("game.js", "text/javascript; charset=utf-8"),
     "/scoreboard.js": ("scoreboard.js", "text/javascript; charset=utf-8"),
+    "/sound.js": ("sound.js", "text/javascript; charset=utf-8"),
 }
 
 
