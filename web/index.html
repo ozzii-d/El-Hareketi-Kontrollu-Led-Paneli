@@ -34,8 +34,9 @@
       <button id="start">Kamerayı aç</button>
     </div>
 
-    <div class="row">
+    <div class="row bar">
       <button id="play" disabled>Oyunu başlat</button>
+      <div id="hud" hidden><b></b><small></small></div>
       <strong id="game">Oynamak için önce kamerayı aç.</strong>
     </div>
 
@@ -58,6 +59,30 @@
       <span id="fps">0 FPS</span>
     </div>
     <div id="gpu"></div>
+
+    <section id="scores">
+      <div>
+        <h2>Oyuncu</h2>
+        <label>İsim (zorunlu)
+          <input id="player" maxlength="20" autocomplete="off" required>
+        </label>
+        <p id="score">Puan: 0</p>
+      </div>
+      <div>
+        <h2>Skor Tablosu</h2>
+        <table>
+          <thead><tr><th>Sıra</th><th>İsim</th><th>Puan</th></tr></thead>
+          <tbody id="board"></tbody>
+        </table>
+      </div>
+      <div>
+        <h2>Puan Değerleri</h2>
+        <table>
+          <thead><tr><th>Aşama</th><th>Her doğru cevap</th></tr></thead>
+          <tbody id="points"></tbody>
+        </table>
+      </div>
+    </section>
   </main>
 
   <script type="module" src="/app.js"></script>

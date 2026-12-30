@@ -1,4 +1,6 @@
 import {createGame} from '/game.js';
+import {requireName} from '/scoreboard.js';
+import '/sound.js';
 
 const $=s=>document.querySelector(s), video=$('video'), layer=$('canvas'), pen=layer.getContext('2d');
 const btn=$('#start'), ip=$('#ip'), mode=$('#mode'), camera=$('#camera'), gpu=$('#gpu');
@@ -23,9 +25,16 @@ function fingers(p){
   return [thumb,...rest].map(Number).join('');
 }
 const playBtn=$('#play');
-const game=createGame(text=>$('#game').textContent=text,
+const game=createGame(showStatus,
   on=>playBtn.textContent=on?'Oyunu bitir':'Oyunu başlat');
 
+function showStatus(stage,title,detail='',kind=''){
+  $('#game').textContent=stage;
+  const hud=$('#hud');
+  hud.hidden=false;hud.className=kind;
+  hud.querySelector('b').textContent=title;
+  hud.querySelector('small').textContent=detail;
+}
 function paint(bits){
   lamps.forEach((lamp,i)=>lamp.classList.toggle('on',bits[i]==='1'));
 }
@@ -75,7 +84,8 @@ async function post(now,bits){
   }finally{if(id===session)pending=false}
 }
 function stop(message='Kamera kapalı. Yeniden başlatabilirsin.'){
-  game.stop();playBtn.disabled=true;
+  game.stop();playBtn.disabled=true;$('#hud').hidden=true;
+  $('#game').textContent='Oynamak için önce kamerayı aç.';
   active=false; session++; cancelAnimationFrame(frameId);
   if(address) navigator.sendBeacon('/state',JSON.stringify({ip:'',bits:OFF}));
   address='';pending=false;
@@ -175,7 +185,10 @@ async function start(){
   }
 }
 btn.onclick=()=>active?stop():start();
-playBtn.onclick=()=>game.running?game.stop():game.start();
+playBtn.onclick=()=>{
+  if(game.running)game.stop();
+  else if(requireName())game.start();
+};
 window.addEventListener('keydown',e=>{if(e.key==='Escape')stop()});
 window.addEventListener('pagehide',()=>stop());
 fillCameras().catch(()=>{});
