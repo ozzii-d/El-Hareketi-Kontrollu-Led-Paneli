@@ -14,6 +14,7 @@ const nameOf = bits => NAMES.filter((_, i) => bits[i] === '1').join(' + ');
 export function createGame(onText, onRunning) {
   let phase = 'idle', level = 0, queue = [], total = 0, t0 = 0;
   let armed = false, held = OFF, heldSince = 0;
+  let lastStep = '';
 
   function newLevel(now) {
     const { steps, pool } = LEVELS[level];
@@ -37,6 +38,11 @@ export function createGame(onText, onRunning) {
       const period = LEVELS[level].on + GAP;
       const i = Math.floor((now - t0) / period);
       if (i < total) {
+        const step = `${t0}:${i}`;
+        if (step !== lastStep) {
+          lastStep = step;
+          document.dispatchEvent(new Event('game:show'));
+        }
         onText(`Aşama ${level + 1}: izle (${i + 1}/${total})`);
         return (now - t0) % period < LEVELS[level].on ? queue[i] : OFF;
       }
@@ -45,12 +51,13 @@ export function createGame(onText, onRunning) {
     }
 
     const left = Math.max(10, total * 2 + 2) * 1000 - (now - t0);
-    if (left <= 0) { end('Süre doldu, oyun bitti.'); return hand; }
+    if (left <= 0) { document.dispatchEvent(new Event('game:wrong')); end('Süre doldu, oyun bitti.'); return hand; }
     if (hand !== held) { held = hand; heldSince = now; }
     if (hand === OFF && now - heldSince >= FIST) armed = true;
 
     if (armed && hand !== OFF && now - heldSince >= HOLD) {
       if (hand !== queue[0]) {
+        document.dispatchEvent(new Event('game:wrong'));
         end(`Yanlış: ${nameOf(queue[0])} olmalıydı. Oyun bitti.`);
         return hand;
       }

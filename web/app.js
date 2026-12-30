@@ -1,5 +1,6 @@
 import {createGame} from '/game.js';
-import {requireName} from '/scoreboard.js';
+import { requireName } from '/scoreboard.js';
+import '/sound.js';
 
 const $=s=>document.querySelector(s), video=$('video'), layer=$('canvas'), pen=layer.getContext('2d');
 const btn=$('#start'), ip=$('#ip'), mode=$('#mode'), camera=$('#camera'), gpu=$('#gpu');
