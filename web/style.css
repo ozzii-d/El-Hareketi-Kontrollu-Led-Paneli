@@ -28,3 +28,15 @@ margin:0 auto 6px;background:#43596e}
 table{width:100%;border-collapse:collapse}
 th,td{text-align:left;padding:6px 4px;border-bottom:1px solid #263e51;overflow-wrap:anywhere}
 @media(max-width:700px){#scores{grid-template-columns:1fr}}
+#hud[hidden]{display:none}
+#hud b{font-size:clamp(28px,6vw,56px);line-height:1.15}
+#hud small{font-size:clamp(16px,2.5vw,24px);color:#f4f8ff}
+#hud.over b{color:#ff5c6c}
+#hud.win b{color:#58ffcb}
+#hud.over small{animation:appear .3s .6s both}
+@keyframes appear{from{opacity:0}}
+#game{font-size:20px}
+.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:100px}
+.bar button{justify-self:start}
+#hud{grid-column:2;display:flex;flex-direction:column;align-items:center;text-align:center}
+#game{grid-column:3;justify-self:end}
